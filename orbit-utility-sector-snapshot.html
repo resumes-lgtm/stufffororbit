@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O.R.B.I.T.™ | Energy & Utilities Workforce Readiness</title>
+<style>
+  :root{
+    --navy: #0d1726;
+    --navy-light: #16233a;
+    --navy-panel: #121e30;
+    --gold: #c9a227;
+    --gold-bright: #e8c25f;
+    --gold-dim: #8a7228;
+    --ink: #eef1f6;
+    --ink-dim: #a9b3c4;
+    --hair: rgba(201,162,39,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background: var(--navy);
+    color: var(--ink);
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    line-height:1.5;
+  }
+  .label{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color: var(--gold);
+  }
+  /* HEADER */
+  header{
+    padding: 28px 6vw 26px;
+    border-bottom: 1px solid var(--hair);
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+  }
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+  .brandmark{ display:flex; align-items:center; gap:12px; }
+  .orbit-icon{ width:36px; height:36px; flex:none; }
+  .brandname{ font-family: 'Playfair Display', Georgia, serif; font-weight:600; font-size:22px; letter-spacing:0.5px; color:#fff; }
+  .brandname .dot{ color: var(--gold-bright); }
+  .tagline{ font-family: Arial, sans-serif; font-size:10.5px; letter-spacing:2.5px; text-transform:uppercase; color: var(--ink-dim); margin-top:2px;}
+  .collab-tag{ font-family: Arial, sans-serif; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color: var(--ink-dim); text-align:right;}
+  .collab-tag b{ color:var(--gold-bright); display:block; font-size:13px; letter-spacing:0.5px; font-family:Georgia,serif; margin-top:2px;}
+
+  /* HERO */
+  .hero{
+    padding: 70px 6vw 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; top:-120px; right:-120px;
+    width:420px; height:420px; border-radius:50%;
+    border: 1px dashed var(--gold-dim);
+    opacity:0.35;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; top:-40px; right:60px;
+    width:220px; height:220px; border-radius:50%;
+    border: 1px dashed var(--gold-dim);
+    opacity:0.25;
+  }
+  .eyebrow{ margin-bottom:18px; }
+  .hero h1{
+    font-family:'Playfair Display', Georgia, serif;
+    font-weight:600;
+    font-size: clamp(30px, 4.2vw, 52px);
+    line-height:1.12;
+    max-width:15ch;
+    color:#fff;
+  }
+  .hero h1 em{ color: var(--gold-bright); font-style:normal; }
+  .hero p.sub{
+    margin-top:22px;
+    max-width:52ch;
+    font-size:17px;
+    color: var(--ink-dim);
+    font-family: Arial, sans-serif;
+    line-height:1.65;
+  }
+  .hero-foot{
+    margin-top:34px;
+    font-family: Arial, sans-serif;
+    font-size:12px;
+    color: var(--gold-dim);
+    letter-spacing:1px;
+  }
+
+  /* STAT STRIP */
+  .stats{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    background: var(--navy-panel);
+  }
+  .stat{
+    padding: 30px 26px;
+    border-right: 1px solid var(--hair);
+  }
+  .stat:last-child{ border-right:none; }
+  .stat .num{
+    font-family:'Playfair Display', Georgia, serif;
+    font-size: 34px;
+    color: var(--gold-bright);
+    font-weight:600;
+  }
+  .stat .desc{
+    margin-top:8px;
+    font-family: Arial, sans-serif;
+    font-size:12.5px;
+    color: var(--ink-dim);
+    line-height:1.5;
+  }
+
+  /* SECTION SHELL */
+  section{ padding: 64px 6vw; }
+  .section-head{ max-width:62ch; margin-bottom:40px; }
+  .section-head .label{ margin-bottom:14px; display:block; }
+  .section-head h2{
+    font-family:'Playfair Display', Georgia, serif;
+    font-weight:600;
+    font-size: clamp(24px, 3vw, 34px);
+    color:#fff;
+  }
+  .section-head p{
+    margin-top:14px;
+    font-family: Arial, sans-serif;
+    color: var(--ink-dim);
+    font-size:15px;
+    line-height:1.7;
+  }
+
+  /* PROBLEM -> MODULE PAIRS */
+  .pairs{ display:flex; flex-direction:column; gap:1px; background: var(--hair); border:1px solid var(--hair); }
+  .pair{
+    display:grid;
+    grid-template-columns: 1fr 40px 1fr;
+    align-items:center;
+    background: var(--navy);
+    padding: 26px 28px;
+    gap: 20px;
+  }
+  .pair .side{ font-family: Arial, sans-serif; }
+  .pair .side.problem .k{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#c47a4a; font-family:Arial,sans-serif; }
+  .pair .side.problem p{ margin-top:8px; font-size:14.5px; color: var(--ink); line-height:1.55; font-style:italic; font-family:Georgia,serif; }
+  .pair .side.solution .k{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color: var(--gold); }
+  .pair .side.solution h3{ margin-top:8px; font-family:'Playfair Display', Georgia, serif; font-size:18px; color:#fff; font-weight:600;}
+  .pair .side.solution p{ margin-top:6px; font-size:13.5px; color: var(--ink-dim); line-height:1.55; }
+  .arrow{ text-align:center; color: var(--gold-dim); font-size:18px; }
+
+  /* METHODOLOGY STRIP */
+  .method{
+    background: var(--navy-panel);
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    padding: 50px 6vw;
+  }
+  .method-row{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    margin-top:30px;
+  }
+  .stage{ flex:1; min-width:140px; }
+  .stage .bar{ height:3px; border-radius:2px; margin-bottom:14px; }
+  .stage .name{ font-family: Arial, sans-serif; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:#fff; }
+  .stage .d{ font-family: Arial, sans-serif; font-size:12px; color: var(--ink-dim); margin-top:6px; line-height:1.5;}
+
+  /* CLOSE */
+  .close{
+    padding: 70px 6vw 90px;
+    text-align:left;
+    border-top: 1px solid var(--hair);
+  }
+  .close h2{
+    font-family:'Playfair Display', Georgia, serif;
+    font-weight:600;
+    font-size: clamp(24px, 3vw, 32px);
+    color:#fff;
+    max-width: 30ch;
+  }
+  .close p{
+    margin-top:16px;
+    font-family: Arial, sans-serif;
+    color: var(--ink-dim);
+    font-size:14.5px;
+    max-width:56ch;
+    line-height:1.7;
+  }
+  .cta{
+    display:inline-block;
+    margin-top:28px;
+    padding: 14px 28px;
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    font-family: Arial, sans-serif;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    text-decoration:none;
+  }
+
+  footer{
+    padding: 22px 6vw 30px;
+    font-family: Arial, sans-serif;
+    font-size:10.5px;
+    color: var(--gold-dim);
+    letter-spacing:0.5px;
+    border-top: 1px solid var(--hair);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+
+  @media (max-width: 760px){
+    .stats{ grid-template-columns: 1fr 1fr; }
+    .stat{ border-bottom: 1px solid var(--hair); }
+    .pair{ grid-template-columns: 1fr; }
+    .arrow{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="brandmark">
+      <svg class="orbit-icon" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="30" cy="30" rx="27" ry="12" fill="none" stroke="#c9a227" stroke-width="1" stroke-dasharray="2,3" opacity="0.7" transform="rotate(-20 30 30)"/>
+        <ellipse cx="30" cy="30" rx="27" ry="12" fill="none" stroke="#c9a227" stroke-width="1" stroke-dasharray="2,3" opacity="0.4" transform="rotate(35 30 30)"/>
+        <circle cx="30" cy="30" r="6" fill="#e8c25f"/>
+        <circle cx="53" cy="24" r="2" fill="#e8c25f"/>
+      </svg>
+      <div>
+        <div class="brandname">O<span class="dot">.</span>R<span class="dot">.</span>B<span class="dot">.</span>I<span class="dot">.</span>T<span class="dot">.</span>™</div>
+        <div class="tagline">Operationalizing Readiness. Building Impactful Talent.</div>
+      </div>
+    </div>
+    <div class="collab-tag">Prepared for<b>Energy &amp; Utilities Sector</b></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow label">Workforce Readiness Intelligence</div>
+  <h1>Your grid is only as reliable as the <em>people</em> who run it.</h1>
+  <p class="sub">Utilities like Duke Energy are heading into the largest wave of retirements the sector has ever seen, at the exact moment demand for skilled technical talent is outpacing supply. O.R.B.I.T.™ is the readiness intelligence layer that tells you where the exposure is, who's ready now, and what to do about it — before it becomes a reliability problem.</p>
+  <div class="hero-foot">DIAGNOSE &nbsp;·&nbsp; DESIGN &nbsp;·&nbsp; DEVELOP &nbsp;·&nbsp; DEPLOY &nbsp;·&nbsp; MEASURE</div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="num">2.4 : 1</div>
+    <div class="desc">Energy workers nearing retirement for every new entrant under 25, across advanced economies.</div>
+  </div>
+  <div class="stat">
+    <div class="num">40%</div>
+    <div class="desc">Of power sector executives already report difficulty hiring skilled technical workers.</div>
+  </div>
+  <div class="stat">
+    <div class="num">1.5M</div>
+    <div class="desc">Additional engineers the global power sector may need by 2030 to build and operate infrastructure.</div>
+  </div>
+  <div class="stat">
+    <div class="num">1.7 : 1</div>
+    <div class="desc">Retirement-to-new-entrant ratio in grid-related professions specifically — among the steepest of any energy role.</div>
+  </div>
+</div>
+
+<section>
+  <div class="section-head">
+    <span class="label">The Gap Between Problem and Data</span>
+    <h2>Most utilities know they have a talent problem. Very few can prove where it lives.</h2>
+    <p>Recruiting from adjacent industries or running generic training programs redistributes a thin talent pool — it doesn't grow one, and it doesn't tell leadership which crews, regions, or role families are closest to a reliability event. O.R.B.I.T. closes that gap module by module.</p>
+  </div>
+
+  <div class="pairs">
+    <div class="pair">
+      <div class="side problem">
+        <div class="k">The Challenge</div>
+        <p>"We know retirements are coming. We don't know which roles, regions, or crews are most exposed — or what it's costing us to not know."</p>
+      </div>
+      <div class="arrow">&#10230;</div>
+      <div class="side solution">
+        <div class="k">ORBIT SignalScan™</div>
+        <h3>Organization-wide exposure diagnostic</h3>
+        <p>Models workforce risk across job families against retirement timelines and pipeline volume, with a cost-of-readiness-gap figure leadership can act on — before it shows up as an outage.</p>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="side problem">
+        <div class="k">The Challenge</div>
+        <p>"We have thousands of employees. We can't tell who's ready to move into a critical role next quarter versus who needs two more years."</p>
+      </div>
+      <div class="arrow">&#10230;</div>
+      <div class="side solution">
+        <div class="k">Talent Radar™</div>
+        <h3>Individual readiness scoring at scale</h3>
+        <p>Every employee scored against explicit, defensible thresholds — Ready-Now, High-Potential, At-Risk — with trend data, not a one-time snapshot. Succession planning becomes a live view, not a guess.</p>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="side problem">
+        <div class="k">The Challenge</div>
+        <p>"We keep funding training programs and can't tell if they're closing the right gap, or just the loudest one."</p>
+      </div>
+      <div class="arrow">&#10230;</div>
+      <div class="side solution">
+        <div class="k">Root Cause AI</div>
+        <h3>Diagnoses before it prescribes</h3>
+        <p>Identifies whether a readiness gap is a skills issue, a supervision issue, or a tooling issue before recommending an intervention — so training dollars go where they'll actually move the number.</p>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="side problem">
+        <div class="k">The Challenge</div>
+        <p>"Workforce risk gets reported once a year in a slide deck. By the time leadership sees it, it's already stale."</p>
+      </div>
+      <div class="arrow">&#10230;</div>
+      <div class="side solution">
+        <div class="k">Executive Command Center</div>
+        <h3>A live operating view, not a report</h3>
+        <p>KPIs, pipeline funnel, and readiness by region or business unit in one dashboard — so workforce risk gets managed the way grid reliability already is: continuously.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="method">
+  <div class="section-head" style="margin-bottom:0;">
+    <span class="label">How Engagements Run</span>
+    <h2>One methodology, five stages, built for institutional buyers.</h2>
+  </div>
+  <div class="method-row">
+    <div class="stage">
+      <div class="bar" style="background:#8b5cf6;"></div>
+      <div class="name">Diagnose</div>
+      <div class="d">SignalScan surfaces where exposure actually lives.</div>
+    </div>
+    <div class="stage">
+      <div class="bar" style="background:#3b82f6;"></div>
+      <div class="name">Design</div>
+      <div class="d">Readiness thresholds and intervention plan built around real roles.</div>
+    </div>
+    <div class="stage">
+      <div class="bar" style="background:#14b8a6;"></div>
+      <div class="name">Develop</div>
+      <div class="d">Talent Radar scoring stood up across the workforce.</div>
+    </div>
+    <div class="stage">
+      <div class="bar" style="background:#f97316;"></div>
+      <div class="name">Deploy</div>
+      <div class="d">Executive Command Center goes live for ongoing visibility.</div>
+    </div>
+    <div class="stage">
+      <div class="bar" style="background:#c9a227;"></div>
+      <div class="name">Measure</div>
+      <div class="d">Trend data proves the readiness gap is closing, quarter over quarter.</div>
+    </div>
+  </div>
+</div>
+
+<div class="close">
+  <h2>Reliability starts with readiness.</h2>
+  <p>This snapshot is a working mockup — module names, thresholds, and the diagnostic model are ready to be scoped against your actual workforce data and role structure. A pilot typically starts with SignalScan on a single business unit or region.</p>
+  <a class="cta" href="#">Schedule a Readiness Briefing</a>
+</div>
+
+<footer>
+  <span>O.R.B.I.T.™ — Operationalizing Readiness. Building Impactful Talent. &nbsp;|&nbsp; A product of The Resume Chic &amp; Co.®</span>
+  <span>Sector data: IEA, CEWD, Kearney/IEEE, ManpowerGroup, 2025–2026</span>
+</footer>
+
+</body>
+</html>
